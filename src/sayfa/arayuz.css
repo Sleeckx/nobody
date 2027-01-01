@@ -15,18 +15,18 @@
 #ses .dalga, #ses .cizik { transition: opacity 160ms ease; }
 #ses[aria-pressed="true"] .cizik, #ses[aria-pressed="false"] .dalga { opacity: 0; }
 /* Beklerken tek söz: sayının üstünde, ışıktan sonra ipucunun belireceği yerde. İlki (ad) sayfanın kendisiyle gelir. Yalnız opaklık; çıkış çabuk. */
-#soz { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 40px); text-align: center; text-wrap: balance; opacity: 0; transition: opacity 160ms ease; }
+#soz { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 80px); transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100cqw - 40px); text-align: center; text-wrap: balance; opacity: 0; transition: opacity 160ms ease; }
 #soz.var { opacity: .6; transition-duration: 280ms; }
 /* Ad: sitedeki çizgi logo (büyük harfi 18 px, çizgisi 1,2 px), alttaki yükleme çizgisinin ailesinden. İlk söz aynı yere, düzen oynamadan gelir. */
 #soz.ad.var { opacity: .85; }
 #soz.ad svg { display: block; width: 11.1em; max-width: 100%; /* dar yatık telefon */ height: auto; margin-bottom: .15em; }
-@media (orientation: landscape) and (max-height: 479.98px) and (min-width: 700px) { #soz { left: max(24px, env(safe-area-inset-left)); bottom: calc(env(safe-area-inset-bottom) + 24px); transform: none; max-width: calc(50vw - 206px - max(24px, env(safe-area-inset-left))); text-align: left; } } /* yatık telefon: omzun üstüne değil, çizginin soluna */
-@media (orientation: landscape) and (max-height: 479.98px) and (max-width: 699.98px) { #soz { left: max(24px, env(safe-area-inset-left)); bottom: calc(env(safe-area-inset-bottom) + 72px); transform: none; max-width: calc(50vw - 100px - max(24px, env(safe-area-inset-left))); text-align: left; } } /* çok küçük yatık telefon: çizginin yanında yer yok, solda üstünde; ortada adamın çenesine biniyordu */
+@container (orientation: landscape) and (max-height: 479.98px) and (min-width: 700px) { #soz { left: max(24px, env(safe-area-inset-left)); bottom: calc(env(safe-area-inset-bottom) + 24px); transform: none; max-width: calc(50cqw - 206px - max(24px, env(safe-area-inset-left))); text-align: left; } } /* yatık telefon: omzun üstüne değil, çizginin soluna */
+@container (orientation: landscape) and (max-height: 479.98px) and (max-width: 699.98px) { #soz { left: max(24px, env(safe-area-inset-left)); bottom: calc(env(safe-area-inset-bottom) + 72px); transform: none; max-width: calc(50cqw - 100px - max(24px, env(safe-area-inset-left))); text-align: left; } } /* çok küçük yatık telefon: çizginin yanında yer yok, solda üstünde; ortada adamın çenesine biniyordu */
 /* İpucu: bir kez, tek satır. Girerken ağır, çıkarken çabuk. */
-#ipucu { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 5.5vh); margin: 0; padding: 0 20px; box-sizing: border-box; width: max-content; max-width: 100vw; text-align: center; text-wrap: balance; letter-spacing: .01em; opacity: 0; transform: translate(-50%, 6px); transition: opacity 260ms var(--cik), transform 260ms var(--cik); text-shadow: 0 0 14px rgb(0 0 0 / .7); }
+#ipucu { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 5.5cqh); margin: 0; padding: 0 20px; box-sizing: border-box; width: max-content; max-width: 100cqw; text-align: center; text-wrap: balance; letter-spacing: .01em; opacity: 0; transform: translate(-50%, 6px); transition: opacity 260ms var(--cik), transform 260ms var(--cik); text-shadow: 0 0 14px rgb(0 0 0 / .7); }
 #ipucu.acik { opacity: .86; transform: translate(-50%, 0); transition: opacity 900ms ease, transform 900ms var(--cik); }
 /* Yavaş kart ipucu: ipucunun yerinde, kaydırıcının üstünde tek satır; çarpısı 44 px. Girerken 200 ms, çıkarken daha çabuk. */
-#yavas { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 76px); display: flex; align-items: center; gap: 2px; box-sizing: border-box; width: max-content; max-width: 100vw; padding: 0 6px 0 20px; font-size: 14px; text-align: center; text-wrap: balance; text-shadow: 0 0 14px rgb(0 0 0 / .8), 0 0 3px rgb(0 0 0 / .5); opacity: 0; transform: translate(-50%, 6px); transition: opacity 140ms var(--cik), transform 140ms var(--cik); }
+#yavas { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 76px); display: flex; align-items: center; gap: 2px; box-sizing: border-box; width: max-content; max-width: 100cqw; padding: 0 6px 0 20px; font-size: 14px; text-align: center; text-wrap: balance; text-shadow: 0 0 14px rgb(0 0 0 / .8), 0 0 3px rgb(0 0 0 / .5); opacity: 0; transform: translate(-50%, 6px); transition: opacity 140ms var(--cik), transform 140ms var(--cik); }
 #yavas.acik { opacity: 1; transform: translate(-50%, 0); transition-duration: 200ms; }
 #yavas .kose { position: static; flex: none; opacity: .6; }
 /* Yüzün yerine geçen söz. */
@@ -51,7 +51,7 @@
 /* Altta tek söz yeri: çekilen söz, gelenden çabuk; yavaş kart sözü aletinki bitene dek bekler. */
 #alet .alet-ipucu:not(.acik) { transition-duration: 120ms; }
 #yavas:not(.acik) .kose { pointer-events: none; }
-@media (max-width: 699.98px) { #ui:has(#alet) #yavas { bottom: calc(env(safe-area-inset-bottom) + 116px); } }
+@container (max-width: 699.98px) { #ui:has(#alet) #yavas { bottom: calc(env(safe-area-inset-bottom) + 116px); } }
 @media (prefers-reduced-motion: reduce) { #ui #alet { transition: opacity 200ms ease; } #soz, #soz.var { transition-duration: 1ms; } }
 @media (pointer: coarse) { #alet .al kbd { display: none; } } /* parmakta tuş yok */
 /* YAŞ KAYDIRICISI, öbür yaşlar hazırlanırken: bozuk değil, meşgul. Çizgi soluk ve boydan boya; üstünde biten adımların payı 58'den iki yana aydınlanır (gerçek adımlar, süre tahmini yok). Topuz küçük, yavaşça soluk alır; tutulur, sayıyı yazar. `kismi`: açıldı ama yalnız aydınlık aralık hazır, ötesi seçilirse yüz sınıra dek gider, gerisini hazır olunca yürür. */
@@ -69,7 +69,7 @@
 #ui #yas.hazirlanir.tut .topuz i { transform: scale(.85); }
 @keyframes yas-soluk { from { opacity: .85; } to { opacity: .4; } }
 /* Tek söz, sayının üstünde: üstüne gelince, tutunca, klavyeyle; yaş seçildiyse hazır olana dek durur. */
-#yas-haber { position: absolute; left: 50%; bottom: 47px; width: max-content; max-width: 100vw; font-size: 13px; line-height: 18px; letter-spacing: .01em; white-space: nowrap; text-shadow: 0 0 14px rgb(0 0 0 / .8), 0 0 4px rgb(0 0 0 / .6); pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity 120ms ease, transform 120ms var(--cik); }
+#yas-haber { position: absolute; left: 50%; bottom: 47px; width: max-content; max-width: 100cqw; font-size: 13px; line-height: 18px; letter-spacing: .01em; white-space: nowrap; text-shadow: 0 0 14px rgb(0 0 0 / .8), 0 0 4px rgb(0 0 0 / .6); pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity 120ms ease, transform 120ms var(--cik); }
 #yas.hazirlanir:is(.tut, .secildi, :focus-visible) #yas-haber, #yas.secildi #yas-haber { opacity: 1; transform: translate(-50%, 0); transition-duration: 180ms; }
 @media (hover: hover) and (pointer: fine) { #ui #yas.hazirlanir:hover { opacity: .9; transition-duration: 180ms; } #yas.hazirlanir:hover #yas-haber { opacity: 1; transform: translate(-50%, 0); transition-duration: 180ms; } }
 #ui #yas.hazirlanir:is(.tut, :focus-visible), #ui #yas.secildi { opacity: .9; transition-duration: 180ms; }

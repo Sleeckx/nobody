@@ -1,5 +1,6 @@
 /** ARAYÜZ: iki köşe düğmesi, bir kez görünen iki ipucu (tutma; yaklaşınca gezme), açılamayınca kısa söz. */
 import './arayuz.css';
+import { showPortraits } from './portraits.ts';
 import './kayit.css';
 import { DIL_KODU, SOZ, type Dil } from './dil.ts';
 import type { Neden } from './ileti.ts';
@@ -88,5 +89,7 @@ export class Arayuz {
   imlec(d: 'bos' | 'yuz' | 'cevir' | 'el'): void { this.tuval.style.cursor = { bos: 'grab', yuz: 'default', cevir: 'grabbing', el: this.kayit ? 'grabbing' : 'none' }[d]; }
   /** `dugme`: verilmezse yalnız söz (ve film). */ acilmadi(neden: Neden, dugme?: { soz: 'yeniden' | 'hafifDene'; bas(): void }): void {
     if (document.getElementById('yok')) return; cancelAnimationFrame(this.yukRaf); this.yuk = null; /* yükleme çizgisi hatanın altında yürümesin */ this.sozEl?.remove(); document.getElementById('on')?.remove(); this.ipucuKapat(); this.tuval.classList.remove('acik'); this.tuval.style.pointerEvents = 'none'; document.getElementById('ses')?.remove(); document.getElementById('yavas')?.remove(); this.kaydirici?.kaldir(); this.kok.classList.remove('gizli'); const s = SOZ[this.d], y = el('div', { id: 'yok', role: 'alert' }, this.kok); const film = document.querySelector<HTMLMetaElement>('meta[name="nobody-film"]')?.content; /* yayın sayfası verir: kart yoksa kuru yazı yerine filmi */ if (film) { y.classList.add('filmli'); const v = document.createElement('video'); Object.assign(v, { src: film, muted: true, autoplay: true, loop: true, playsInline: true, controls: true }); v.setAttribute('aria-label', s.sahne); y.append(v); } const n = (neden === 'yok' || neden === 'kapali') && this.telefon ? 'yokDokun' : neden; el('p', {}, y, film ? `${s[n]} ${s.filmi}` : s[n]); if (dugme) { const b = el('button', { type: 'button' }, y, s[dugme.soz]); b.onclick = () => { b.disabled = true; dugme.bas(); }; }
+    this.tuval.inert = true;
+    if (!film) showPortraits(y, this.d);
   }
 }

@@ -6,7 +6,7 @@ import './arayuz.css';
 import { ALET_SOZ, dereceSozu, ucu, type AletSoz } from './soz.ts';
 import { cocukPay, type AletAd, type AletArayuzu, type AletGelen, type ArayuzOrtam } from './tur.ts';
 
-const SIRA: AletAd[] = ['fener', 'su', 'fon', 'tuy'], EN_AZ = -15, EN_COK = 45, ODA = 21, BOY = EN_COK - EN_AZ, YAY = 26, DAR = '(max-width: 699.98px)', kis = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
+const SIRA: AletAd[] = ['fener', 'su', 'fon', 'tuy'], EN_AZ = -15, EN_COK = 45, ODA = 21, BOY = EN_COK - EN_AZ, YAY = 26, kis = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
 const SVG = (d: string): string => `<svg viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`, CIZIM: Record<AletAd | 'termo' | 'kar' | 'gunes', string> = {
   fener: SVG('<g transform="rotate(38 10 10)"><path d="M8 7.800h9.200v4.400H8zM8 7.800L4.700 5.800v8.400L8 12.200M12 10h1.600M2.200 10h-1M2.500 6.500l-.9-.6M2.500 13.500l-.9.6"/></g>'), su: SVG('<path d="M5 3.500h10l-1.300 13H6.300zM5.500 8.300c1.500-1 3-1 4.500 0s3 1 4.500 0"/>'), fon: SVG('<path d="M6.500 4h5.300a3.700 3.700 0 0 1 0 7.400H6.500zM6.500 5.200L2.800 4.500v6.400l3.700-.7M9.700 11.400l.7 5.100h2.800l-.7-5.200M11.800 7.700h.01"/>'),
   tuy: SVG('<path d="M4.500 16.500L13 7.500M6.600 14.200C4.900 8.700 9.500 3.700 16 3.500c.2 6.500-3.900 11.300-9.400 10.700M9.500 11.200H13"/>'), termo: SVG('<path d="M8.200 11.500V4.800a1.800 1.800 0 0 1 3.600 0v6.700a3.300 3.300 0 1 1-3.600 0zM10 8.500v5.200"/>'), kar: SVG('<path d="M10 3v14M3.900 6.500l12.200 7M16.100 6.500l-12.200 7M8 4l2 1.800L12 4M8 16l2-1.800 2 1.800"/>'), gunes: SVG('<circle cx="10" cy="10" r="3.300"/><path d="M10 2.500v1.800M10 15.700v1.800M2.500 10h1.800M15.700 10h1.800M4.700 4.700L6 6M14 14l1.300 1.300M15.300 4.700L14 6M6 14l-1.300 1.300"/>'),
@@ -44,7 +44,7 @@ class Sicaklik {
 }
 
 export function aletArayuzu(o: ArayuzOrtam): AletArayuzu {
-  const s = ALET_SOZ[o.dil], kok = yap('div', o.ana, { id: 'alet' }), tepsi = yap('div', kok, { class: 'tepsi', role: 'toolbar', 'aria-label': s.aletler }), dar = matchMedia(DAR), parmak = matchMedia('(pointer: coarse)'), dugme = new Map<AletAd, HTMLButtonElement>(), hazir = new Set<AletAd>(), /** hatları daha derlenmeyenler: düğme olağan durur, basılırsa bekler */ kurulan = new Set<AletAd>(), /** kartın kaldırmadıkları: soluk durur, basılırsa nedenini söyler */ olmayan = new Set<AletAd>(), kes = new AbortController(), dinle = { signal: kes.signal };
+  const s = ALET_SOZ[o.dil], kok = yap('div', o.ana, { id: 'alet' }), tepsi = yap('div', kok, { class: 'tepsi', role: 'toolbar', 'aria-label': s.aletler }), narrow = () => o.tuval.clientWidth < 700, parmak = matchMedia('(pointer: coarse)'), dugme = new Map<AletAd, HTMLButtonElement>(), hazir = new Set<AletAd>(), /** hatları daha derlenmeyenler: düğme olağan durur, basılırsa bekler */ kurulan = new Set<AletAd>(), /** kartın kaldırmadıkları: soluk durur, basılırsa nedenini söyler */ olmayan = new Set<AletAd>(), kes = new AbortController(), dinle = { signal: kes.signal };
   let elde: AletAd | null = null, yas = 58, sozAcik = false, zaman = 0, siradaki = 0, bekleT = 0, kapan = 0, gezT = 0, acik = false;
   const isiAc = yap('button', tepsi, { type: 'button', class: 'al termo', 'aria-expanded': 'false', 'aria-controls': 'isi', tabindex: '-1' }, `<i class="orta">${CIZIM.termo}</i><i class="soguk">${CIZIM.kar}</i><i class="sicak">${CIZIM.gunes}</i>`), isiYaz = (): void => { const C = isi.derece; isiAc.dataset.uc = ucu(C); isiAc.style.color = ucu(C) === 'orta' ? '' : renk(C); isiAc.setAttribute('aria-label', s.sicaklikAc.replace('{n}', dereceSozu(s, C))); };
   /** Darda sıcaklık yaş çizgisinin yerindedir; dört saniye dokunulmayınca yaş geri gelir. Klavyeyle içindeyken beklemez. */
@@ -53,9 +53,12 @@ export function aletArayuzu(o: ArayuzOrtam): AletArayuzu {
   const isi = new Sicaklik(kok, s, (C) => { o.yolla({ t: 'isi', C: Math.round(C * 10) / 10 }); isiYaz(); }, sayac); isiYaz();
   isiAc.onclick = (e) => { if (acik) { isiKapat(); return; } acik = true; kok.classList.toggle('hemen', !e.detail); kok.classList.add('isida'); isiAc.setAttribute('aria-expanded', 'true'); if (!e.detail) isi.e.focus(); else isiAc.blur(); sayac(); };
 
-  const dugmeler = (): HTMLButtonElement[] => [...tepsi.querySelectorAll<HTMLButtonElement>('button')].filter((b) => b !== isiAc || dar.matches);
+  const dugmeler = (): HTMLButtonElement[] => [...tepsi.querySelectorAll<HTMLButtonElement>('button')].filter((b) => b !== isiAc || narrow());
   /** Tab tepsiye bir kez girer: tek düğme sırada durur. */ const sirala = (b?: HTMLButtonElement): void => { const h = dugmeler(), x = b && h.includes(b) ? b : elde ? dugme.get(elde) : h.find((q) => q.tabIndex === 0) ?? h[0]; for (const q of tepsi.querySelectorAll('button')) q.tabIndex = q === x ? 0 : -1; };
-  const duzen = (): void => { if (!dar.matches) isiKapat(); tepsi.setAttribute('aria-orientation', dar.matches ? 'horizontal' : 'vertical'); isi.cevir(dar.matches); sirala(); }; dar.addEventListener('change', duzen, dinle);
+  const duzen = (): void => { if (!narrow()) isiKapat(); tepsi.setAttribute('aria-orientation', narrow() ? 'horizontal' : 'vertical'); isi.cevir(narrow()); sirala(); }; // Follow the same container as the toolbar CSS, including phone rotation.
+  const layout = new ResizeObserver(duzen);
+  layout.observe(o.tuval);
+  kes.signal.addEventListener('abort', () => layout.disconnect(), { once: true });
   /** Aletin tek sözü, sayfanınkiyle aynı yerde: yenisi eskisi (kendininki ya da sayfanınki) silinince gelir, ikisi hiç üst üste binmez. Öğe hep durur: ekran okuyucu değişen metni okur. */ const soz = yap('p', kok, { class: 'alet-ipucu', role: 'status' }), SIL = 130;
   const sozKapat = (): void => { clearTimeout(bekleT); clearTimeout(zaman); clearTimeout(siradaki); if (!sozAcik) return; sozAcik = false; soz.classList.remove('acik'); siradaki = setTimeout(() => { soz.textContent = ''; o.soz?.(false); }, SIL); };
   const soyle = (metin: string, /** 0: kapatılana dek durur */ ms: number): void => { clearTimeout(bekleT); clearTimeout(zaman); clearTimeout(siradaki); const bekle = Math.max(sozAcik || soz.textContent ? SIL : 0, o.soz?.(true) ?? 0), ac = (): void => { soz.textContent = metin; void soz.offsetWidth; soz.classList.add('acik'); if (ms) requestAnimationFrame(() => { if (sozAcik && soz.textContent === metin) zaman = setTimeout(sozKapat, ms); }); }; sozAcik = true; soz.classList.remove('acik'); if (bekle) siradaki = setTimeout(ac, bekle); else ac(); };
@@ -76,7 +79,7 @@ export function aletArayuzu(o: ArayuzOrtam): AletArayuzu {
   addEventListener('keydown', (e) => {
     const h = e.target as HTMLElement | null; if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || h?.isContentEditable || h?.matches?.('input,textarea,select')) return;
     if (e.key === 'Escape') { if (acik) { isiKapat(true); e.preventDefault(); } else if (h === isi.e) { o.tuval.focus({ preventScroll: true }); e.preventDefault(); } else if (elde) { sec(null, true); e.preventDefault(); } return; }
-    const no = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : -1, ad = [...dugme.keys()][no]; if (ad) { e.preventDefault(); sec(elde === ad ? null : ad, true); } else if (no === dugme.size) { e.preventDefault(); if (!dar.matches) (h === isi.e ? o.tuval : isi.e).focus(); else if (acik) isiKapat(true); else isiAc.click(); }
+    const no = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : -1, ad = [...dugme.keys()][no]; if (ad) { e.preventDefault(); sec(elde === ad ? null : ad, true); } else if (no === dugme.size) { e.preventDefault(); if (!narrow()) (h === isi.e ? o.tuval : isi.e).focus(); else if (acik) isiKapat(true); else isiAc.click(); }
   }, dinle);
   /** İlk gelişinde aletler adını söyler (geniş ekranda, bir kez, 3 sn); bir düğmeye basılınca hemen susar. */ let tanisti = false; try { tanisti = !!localStorage.getItem('nobody-tepsi'); localStorage.setItem('nobody-tepsi', '1'); } catch { /* depo kapalı: her açılışta */ } if (!tanisti) { tepsi.classList.add('tanit'); const sus = (): void => tepsi.classList.remove('tanit'); setTimeout(sus, 3200); tepsi.addEventListener('click', sus, dinle); addEventListener('keydown', sus, dinle); }
   duzen(); requestAnimationFrame(() => requestAnimationFrame(() => kok.classList.add('acik')));

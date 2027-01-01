@@ -1,5 +1,5 @@
 /* Yaş kaydırıcısı: altta ortada ince bir çizgi, dört silik çentik, topuz ve üstünde sayı. Yüzle yarışmaz; el değince uyanır. */
-#yas { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); width: min(380px, calc(100vw - 72px)); height: 48px; margin: 0; transform: translateX(-50%); opacity: 0; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; outline: none; transition: opacity 700ms ease; }
+#yas { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); width: min(380px, calc(100cqw - 72px)); height: 48px; margin: 0; transform: translateX(-50%); opacity: 0; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; outline: none; transition: opacity 700ms ease; }
 #yas::before { content: ''; position: absolute; inset: -6px -22px 0; } /* parmak için geniş yer */
 #yas.acik { opacity: .5; pointer-events: auto; transition: opacity 220ms ease; }
 #yas.acik.tut, #yas.acik:focus-visible { opacity: 1; }

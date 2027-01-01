@@ -1,8 +1,8 @@
 /* `?kayit=1`: tanıtım çekimi telefonda izlenir; arayüz ~1,7 kat büyük ve parlak. Yalnız ölçüler: davranış, yer ve dil olağan sayfanınkiyle aynı. Çizgilerin orta yeri `.yol`dan okunur. */
-@media (min-width: 700px) {
+@container (min-width: 700px) {
   #ui.kayit .kose { width: 74px; height: 74px; opacity: .8; }
   #ui.kayit .kose svg, #ui.kayit .al svg { width: 34px; height: 34px; }
-  #ui.kayit #yas { width: min(520px, calc(100vw - 150px)); height: 84px; bottom: 26px; }
+  #ui.kayit #yas { width: min(520px, calc(100cqw - 150px)); height: 84px; bottom: 26px; }
   #ui.kayit #yas.acik { opacity: .92; }
   #ui.kayit #yas.acik:is(.tut, :hover, :focus-visible) { opacity: 1; }
   #ui.kayit #yas .yol { top: 58px; height: 2px; background: rgb(236 231 222 / .7); }
@@ -19,7 +19,7 @@
   #ui.kayit .al::after { left: 3px; top: 34px; width: 6px; height: 6px; }
   #ui.kayit .al span { right: 80px; top: 22px; font-size: 22px; line-height: 30px; }
   #ui.kayit .tepsi.calisir { opacity: .7; }
-  #ui.kayit .isi { --boy: min(430px, 48vh); width: 82px; opacity: .92; }
+  #ui.kayit .isi { --boy: min(430px, 48cqh); width: 82px; opacity: .92; }
   #ui.kayit .isi:is(.tut, :hover) { opacity: 1; }
   #ui.kayit #isi .yol { left: 36px; width: 2px; background: rgb(236 231 222 / .7); }
   #ui.kayit #isi .cent { left: 31px; width: 12px; height: 2px; margin-bottom: -1px; background: rgb(236 231 222 / .8); }

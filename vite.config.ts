@@ -36,8 +36,10 @@ const tek = (): Plugin => ({
   generateBundle(_, paket) {
     const sayfa = paket['index.html']; if (sayfa?.type !== 'asset') throw new Error('tek-dosya: index.html yok'); let betik = '', bicem = '';
     for (const [ad, f] of Object.entries(paket)) { if (f === sayfa) continue; if (f.type === 'chunk' && f.isEntry) betik += f.code; else if (f.type === 'asset' && ad.endsWith('.css')) bicem += String(f.source); else throw new Error(`tek-dosya: ${ad} dışarıda kaldı`); delete paket[ad]; }
+    const notices = ['LICENSE', 'THIRD_PARTY_NOTICES.md'].map(name =>
+      readFileSync(new URL(name, import.meta.url), 'utf8')).join('\n');
     const guvenli = betik.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
-    sayfa.source = String(sayfa.source).replace(/\s*<script type="module"[^>]*src=[^>]*><\/script>/g, '').replace(/\s*<link rel="(stylesheet|modulepreload)"[^>]*>/g, '').replace('</head>', () => `<style>${bicem}</style>\n</head>`).replace('<noscript>', () => `<script type="module">${guvenli}</script>\n<noscript>`); /* 10 saniyelik söz betikten sonra gelir: yavaş bağlantıda sayfa inerken saymaya başlamasın */ if (!String(sayfa.source).includes(guvenli)) throw new Error('tek-dosya: index.html içinde <noscript> yok, betik konamadı');
+    sayfa.source = String(sayfa.source).replace('</html>', () => `<!--\n${notices.replaceAll('--', '- -')}\n-->\n</html>`).replace(/\s*<script type="module"[^>]*src=[^>]*><\/script>/g, '').replace(/\s*<link rel="(stylesheet|modulepreload)"[^>]*>/g, '').replace('</head>', () => `<style>${bicem}</style>\n</head>`).replace('<noscript>', () => `<script type="module">${guvenli}</script>\n<noscript>`); /* 10 saniyelik söz betikten sonra gelir: yavaş bağlantıda sayfa inerken saymaya başlamasın */ if (!String(sayfa.source).includes(guvenli)) throw new Error('tek-dosya: index.html içinde <noscript> yok, betik konamadı');
   },
 });
 /** Aletler (fener, su, fön, sıcaklık) kendiliğinden gelir, `?alet=0` kapatır. `ALET=0` ile derlenirse yalnız `?alet=1` ile gelirler. Yalnız sayfanın betiğine girer: işçilerin metni, dolayısıyla açılış deposunun sürümü iki derlemede aynıdır. */ const ALET = process.env.ALET !== '0';

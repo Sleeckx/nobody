@@ -1,0 +1,112 @@
+#yok.portraits {
+  --edge: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 0 var(--edge);
+  gap: 0;
+  background: #050506;
+  isolation: isolate;
+  font-size: 1rem;
+}
+.portraits .still {
+  position: absolute;
+  z-index: -1;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  width: min(100%, 51cqh);
+  aspect-ratio: 400 / 840;
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(transparent, black 14% 64%, transparent 90%);
+}
+.portraits h1 {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + clamp(18px, 4cqh, 40px));
+  margin: 0;
+  width: min(38%, 152px);
+  opacity: .9;
+  text-shadow: 0 1px 5px #050506;
+}
+.portraits h1 svg { display: block; width: 100%; }
+.portraits fieldset {
+  position: relative;
+  display: flex;
+  padding: 0;
+  margin: 0;
+  border: none;
+  width: min(100%, 396px);
+  font-variant-numeric: tabular-nums;
+}
+.portraits fieldset::before {
+  content: '';
+  position: absolute;
+  inset: auto 12.5% 21px;
+  height: 1px;
+  background: #ece7de59;
+}
+.portraits label {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  align-items: center;
+  color: #bfb9af;
+  cursor: pointer;
+  text-shadow: 0 1px 6px black;
+  padding: 2px 0;
+}
+.portraits input {
+  cursor: pointer;
+  appearance: none;
+  border: none;
+  background: #aea99f;
+  box-shadow: 0 0 0 4px #050506;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin: 13px 0 16px;
+  z-index: 1;
+}
+.portraits input:checked { background: #ece7de; transform: scale(2); box-shadow: 0 0 0 2px #050506; }
+.portraits label:has(:checked) { color: white; font-weight: 600; }
+.portraits input:focus-visible { outline: 1px solid white; outline-offset: 3px; }
+.portraits details { width: 100%; font-size: .875rem; }
+.portraits summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #bcb8b0;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.portraits summary::-webkit-details-marker { display: none; }
+.portraits summary::after {
+  content: 'i';
+  font: 600 12px/14px Georgia, serif;
+  width: 14px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.portraits summary:hover, .portraits details[open] summary { color: white; }
+.portraits details[open] {
+  position: absolute;
+  bottom: 0;
+  padding: 4px 20px var(--edge);
+  box-sizing: border-box;
+  background: #0e0e10f7;
+  border-top: 1px solid #ffffff24;
+  max-height: 90%;
+  overflow: auto;
+}
+#yok.portraits p { margin: 8px auto 16px; font-size: 1rem; }
+.portraits details[open] summary::after { content: '×'; font: 18px/16px system-ui; border: 0; }
+@container (height < 500px) and (orientation: landscape) {
+  .portraits .still { left: 25%; top: 48%; width: min(48%, 54cqh); }
+  #yok.portraits { align-items: flex-end; justify-content: center; padding: 0 max(12px, env(safe-area-inset-right)) 0 0; }
+  .portraits h1 { width: 22%; right: 14%; top: 10%; }
+  .portraits fieldset, .portraits details { width: 48%; }
+}
